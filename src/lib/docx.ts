@@ -2,7 +2,7 @@ import {
   AlignmentType, BorderStyle, Document, HeadingLevel, Packer, Paragraph, ShadingType, Table, TableCell, TableRow, TextRun, WidthType,
 } from "docx";
 import { REGIONS, REGION_BN } from "./constants";
-import { dayNameBn, fmtDateBn, toBengaliDigits, weekRangeBn } from "./dates";
+import { dayNameBn, fmtDateBn, fmtFile, toBengaliDigits, weekRangeBn } from "./dates";
 import { bestCell, bn } from "./reports";
 import { pct, regionTotal, type WeekSummary } from "./week";
 
@@ -97,6 +97,5 @@ export async function buildWeeklyDocx(w: WeekSummary): Promise<Buffer> {
 }
 
 export function docxFileName(start: string, end: string): string {
-  const f = (iso: string) => iso.slice(8, 10) + "." + iso.slice(5, 7) + "." + iso.slice(2, 4);
-  return `Weekly_Sales_Result_${f(start)}_to_${f(end)}.docx`;
+  return `Weekly_Sales_Result_${fmtFile(start)}_to_${fmtFile(end)}.docx`;
 }

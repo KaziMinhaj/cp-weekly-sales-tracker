@@ -7,7 +7,7 @@ import { WeeklyResultDialog, WinnersDialog } from "./ExportDialogs";
 import { RegionShare, StackedBars } from "./Charts";
 import { api, copyText, downloadBlob } from "@/lib/client";
 import { REGIONS, REGION_EN, type Region } from "@/lib/constants";
-import { addDays, dayNameBn, fmtDate, todayDhaka, weekLabel, weekStart } from "@/lib/dates";
+import { addDays, dayNameBn, fmtDate, fmtFile, todayDhaka, weekLabel, weekStart } from "@/lib/dates";
 import { computeWeek, hasMissing, joinBest, missingReports, regionTotal, type EntryLite } from "@/lib/week";
 import { missingMessage, weeklyCsv, weeklyText } from "@/lib/reports";
 import type { Emp } from "@/lib/names";
@@ -185,7 +185,7 @@ export default function Dashboard() {
             <button className="btn btn-primary" onClick={() => setModal({ kind: "result" })}>⬇ Download Weekly Result</button>
             <button className="btn" onClick={() => setModal({ kind: "winners" })}>🏆 Copy winners message</button>
             <button className="btn" onClick={() => doCopy(weeklyText(w), "Weekly report copied")}>Copy weekly report (বাংলা)</button>
-            <button className="btn" onClick={() => downloadBlob(weeklyCsv(w), `Weekly_Sales_${fmtDate(w.start)}_to_${fmtDate(w.end)}.csv`, "text/csv;charset=utf-8")}>Download CSV</button>
+            <button className="btn" onClick={() => downloadBlob(weeklyCsv(w), `Weekly_Sales_${fmtFile(w.start)}_to_${fmtFile(w.end)}.csv`, "text/csv;charset=utf-8")}>Download CSV</button>
             <span className="ml-auto text-xs text-slate-500">
               {counts.total} employees loaded · {counts.rsi} RSI · {counts.asm} ASM{counts.amm ? ` · ${counts.amm} AMM` : ""} · {counts.tso} TSO
             </span>

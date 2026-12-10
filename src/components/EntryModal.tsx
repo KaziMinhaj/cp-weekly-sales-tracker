@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Modal from "./Modal";
+import DateField from "./DateField";
 import PersonSelect from "./PersonSelect";
 import { useToast } from "./Providers";
 import { api } from "@/lib/client";
@@ -149,10 +150,10 @@ export default function EntryModal({ initialDate, initialRegion, emps, onClose, 
         <div>
           <label className="label" htmlFor="entry-date">Date</label>
           <div className="flex flex-wrap items-center gap-2">
-            <input id="entry-date" type="date" className="input !w-auto" value={date} onChange={(e) => e.target.value && setDate(e.target.value)} />
+            <DateField id="entry-date" value={date} onChange={setDate} />
             <button type="button" className="btn" onClick={() => setDate(todayDhaka())}>Today</button>
             <button type="button" className="btn" onClick={() => setDate(yesterdayDhaka())}>Yesterday</button>
-            <span className="text-sm text-slate-500">{fmtDate(date)}</span>
+            
           </div>
         </div>
 

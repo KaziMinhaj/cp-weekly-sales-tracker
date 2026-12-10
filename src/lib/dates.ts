@@ -65,17 +65,26 @@ export function weekEndThursday(start: string): string {
   return addDays(start, 5);
 }
 
-/** DD.MM.YY */
+/** DD/MM/YYYY (the display format used everywhere in the app) */
 export function fmtDate(iso: string): string {
   const [y, m, d] = parts(iso);
-  return `${String(d).padStart(2, "0")}.${String(m).padStart(2, "0")}.${String(y % 100).padStart(2, "0")}`;
+  return `${String(d).padStart(2, "0")}/${String(m).padStart(2, "0")}/${String(y).padStart(4, "0")}`;
+}
+/** DD-MM-YYYY, safe inside file names */
+export function fmtFile(iso: string): string {
+  return fmtDate(iso).replace(/\//g, "-");
+}
+/** Parses "DD/MM/YYYY" (also . or -) typed by a person; null if incomplete or invalid. */
+export function parseDisplay(s: string): string | null {
+  const m = toAsciiDigits(s.trim()).match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+  return m ? parseDMY(+m[1], +m[2], +m[3]) : null;
 }
 export function fmtDateBn(iso: string): string {
   return toBengaliDigits(fmtDate(iso));
 }
-/** DD/MM/YY in Bengali digits */
+/** DD/MM/YYYY in Bengali digits */
 export function fmtSlashBn(iso: string): string {
-  return fmtDateBn(iso).replace(/\./g, "/");
+  return fmtDateBn(iso);
 }
 export function dayNameBn(iso: string): string {
   return DAY_BN[dayOfWeek(iso)];

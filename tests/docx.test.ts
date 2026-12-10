@@ -15,13 +15,13 @@ describe("docx generation", () => {
     const buf = await buildWeeklyDocx(w);
     const zip = await JSZip.loadAsync(buf);
     const xml = await zip.file("word/document.xml")!.async("string");
-    for (const s of ["সাপ্তাহিক সেলস রেজাল্ট", "৩১ অক্টোবর – ০৫ নভেম্বর ২০২৬", "মোট সাপ্তাহিক সেলস: ৩২১", "শনিবার - ৩১.১০.২৬", "ছুটি", "দিনের সেরা পারফর্মার", "রেজাউল করিম (৮৭)", "রিজিওন ভিত্তিক ফলাফল", "সেরা রিজিওন: সেন্ট্রাল", "Nirmala UI", 'w:w="12240"', 'w:fill="F2F2F2"']) {
+    for (const s of ["সাপ্তাহিক সেলস রেজাল্ট", "৩১ অক্টোবর – ০৫ নভেম্বর ২০২৬", "মোট সাপ্তাহিক সেলস: ৩২১", "শনিবার - ৩১/১০/২০২৬", "ছুটি", "দিনের সেরা পারফর্মার", "রেজাউল করিম (৮৭)", "রিজিওন ভিত্তিক ফলাফল", "সেরা রিজিওন: সেন্ট্রাল", "Nirmala UI", 'w:w="12240"', 'w:fill="F2F2F2"']) {
       expect(xml).toContain(s);
     }
     expect(xml).toContain('w:gridSpan w:val="5"');
   });
   it("file name", () => {
-    expect(docxFileName("2026-10-31", "2026-11-05")).toBe("Weekly_Sales_Result_31.10.26_to_05.11.26.docx");
+    expect(docxFileName("2026-10-31", "2026-11-05")).toBe("Weekly_Sales_Result_31-10-2026_to_05-11-2026.docx");
   });
 });
 
