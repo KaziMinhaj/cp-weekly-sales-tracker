@@ -3,6 +3,13 @@ import { useMemo, useRef, useState } from "react";
 import { suggestPeople, resolveName, type Emp } from "@/lib/names";
 import { REGION_EN, type Region } from "@/lib/constants";
 
+const regionName = (r: string) => REGION_EN[r.toUpperCase() as Region] ?? r;
+/** TSO -> territory, ASM/AMM -> area, RSI -> region (falling back to whatever is known). */
+function placeOf(e: Emp): string {
+  const primary = e.role === "TSO" ? e.territory : e.role === "RSI" ? (e.region ? regionName(e.region) : "") : e.area;
+  return primary || e.territory || e.area || (e.region ? regionName(e.region) : "");
+}
+
 /** Custom searchable dropdown (not a native datalist: that fails on mobile). Free typing allowed. */
 export default function PersonSelect({ label, kind, region, emps, value, onChange, id, onPick }: {
   label: string; kind: "ASM" | "TSO"; region: Region | null; emps: Emp[]; value: string; onChange: (v: string) => void; id: string; onPick?: (e: Emp, previousText: string) => void;
@@ -34,7 +41,7 @@ export default function PersonSelect({ label, kind, region, emps, value, onChang
               onClick={() => { onPick?.(e, value); onChange(e.nameBengali || e.nameEnglish); setOpen(false); ref.current?.blur(); }}>
               <div className="text-sm font-semibold">{e.nameBengali || e.nameEnglish}</div>
               <div className="text-xs text-slate-500">
-                {e.nameBengali ? `${e.nameEnglish} · ` : ""}{e.role}{e.region ? ` · ${REGION_EN[e.region.toUpperCase() as Region] ?? e.region}` : ""}{e.status !== "Active" ? " · Inactive" : ""}
+                {e.nameBengali ? `${e.nameEnglish} · ` : ""}{e.role}{placeOf(e) ? <> · <span className="font-medium text-slate-700 dark:text-slate-200">{placeOf(e)}</span></> : ""}{e.status !== "Active" ? " · Inactive" : ""}
               </div>
             </li>
           ))}
