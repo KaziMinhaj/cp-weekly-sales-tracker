@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+// PostgreSQL (e.g. Neon, Supabase, Vercel Postgres). Use a connection string in DATABASE_URL.
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("EDITOR") // ADMIN | EDITOR
+  createdAt    DateTime @default(now())
+}
+
+model DailyEntry {
+  id              String   @id @default(cuid())
+  date            String   // YYYY-MM-DD (Asia/Dhaka calendar date)
+  region          String   // CENTRAL | EAST | NORTH | SOUTH
+  supplementSales Int
+  collegeSales    Int
+  bestAsmName     String   @default("")
+  bestAsmSales    Int      @default(0)
+  bestTsoName     String   @default("")
+  bestTsoSales    Int      @default(0)
+  createdBy       String   @default("")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([date, region])
+  @@index([date])
+}
+
+model Holiday {
+  id   String @id @default(cuid())
+  date String @unique // YYYY-MM-DD
+  note String @default("")
+}
+
+model Employee {
+  id          String @id @default(cuid())
+  employeeId  String @unique
+  nameEnglish String
+  nameBengali String @default("")
+  alias       String @default("") // comma separated other spellings
+  role        String // RSI | ASM | AMM | TSO
+  status      String @default("Active") // Active | Inactive
+  region      String @default("")
+  area        String @default("")
+  territory   String @default("")
+}
