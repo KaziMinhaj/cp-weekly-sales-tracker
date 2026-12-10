@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Providers from "@/components/Providers";
 
-export const metadata: Metadata = { title: "Weekly Sales Dashboard · Captain Publishers" };
+export const metadata: Metadata = { title: "Weekly Sales Dashboard · Captain Publishers", icons: { icon: "/logo.png" } };
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;

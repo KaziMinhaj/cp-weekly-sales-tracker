@@ -22,7 +22,10 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-3 py-2">
-        <span className="mr-2 text-base font-bold text-brand">📚 Captain Sales</span>
+        <Link href="/" className="mr-2 flex items-center" aria-label="Captain – Dashboard">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="ক্যাপটেন" width={682} height={192} className="h-8 w-auto" />
+        </Link>
         <nav className="flex gap-1">
           {link("/", "Dashboard")}
           {link("/employees", "Employees")}
